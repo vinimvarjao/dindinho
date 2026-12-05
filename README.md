@@ -66,7 +66,7 @@ yarn workspace server prisma:seed
 yarn dev
 ```
 
-Para testar sem o Turso, use `file:./dev.db` em `TURSO_DB_URL` e qualquer valor em `TURSO_AUTH_TOKEN`. A API sobe em `http://localhost:3000`. Rotas disponíveis: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/status` e o CRUD em `/api/wallets`.
+Para testar sem o Turso, use `file:./prisma/dev.db` em `TURSO_DB_URL` e qualquer valor em `TURSO_AUTH_TOKEN`. A API sobe em `http://localhost:3000`. Rotas disponíveis: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/status` e o CRUD em `/api/wallets`.
 
 ## Desenvolvimento
 
