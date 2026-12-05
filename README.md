@@ -1,5 +1,7 @@
 # Dindinho
 
+> **Repositório arquivado.** Este foi um protótipo inicial. O Dindinho evoluiu para um projeto próprio, com frontend em Angular, API em Fastify e CI, em [ForjaCorp/dindinho](https://github.com/ForjaCorp/dindinho). Esta cópia fica só como histórico.
+
 **Finanças pessoais com contas compartilhadas**, para casais, famílias e qualquer grupo que divida despesas.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-monorepo-3178c6) ![Express](https://img.shields.io/badge/Express-4-000000) ![Prisma](https://img.shields.io/badge/Prisma-6-2d3748) ![Turso](https://img.shields.io/badge/Turso-libSQL-4ff8d2) ![Status](https://img.shields.io/badge/status-protótipo-orange)
