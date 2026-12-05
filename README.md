@@ -1,6 +1,10 @@
 # Dindinho
 
-Breve descrição do projeto: um aplicativo de gerenciamento de finanças pessoais que permite o compartilhamento de contas, ideal para casais, famílias ou qualquer grupo que divida despesas.
+**Aplicativo de finanças pessoais com contas compartilhadas**, pensado para casais, famílias e qualquer grupo que divida despesas.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-monorepo-3178c6) ![Prisma](https://img.shields.io/badge/Prisma-Turso-2d3748)
+
+**Estado:** protótipo em desenvolvimento. O roadmap abaixo foi atualizado em 01/jun/2025 e o repositório não recebe commits desde jul/2025. O projeto seguinte da mesma ideia é o [Organizei](https://github.com/vinimvarjao/organizei).
 
 ## 🚀 Visão Geral do Projeto
 
