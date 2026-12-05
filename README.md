@@ -1,143 +1,79 @@
 # Dindinho
 
-Breve descrição do projeto: um aplicativo de gerenciamento de finanças pessoais que permite o compartilhamento de contas, ideal para casais, famílias ou qualquer grupo que divida despesas.
+**Finanças pessoais com contas compartilhadas**, para casais, famílias e qualquer grupo que divida despesas.
 
-## 🚀 Visão Geral do Projeto
+![TypeScript](https://img.shields.io/badge/TypeScript-monorepo-3178c6) ![Express](https://img.shields.io/badge/Express-4-000000) ![Prisma](https://img.shields.io/badge/Prisma-6-2d3748) ![Turso](https://img.shields.io/badge/Turso-libSQL-4ff8d2) ![Status](https://img.shields.io/badge/status-protótipo-orange)
 
-Este projeto visa criar uma solução intuitiva e eficiente para o controle financeiro individual e compartilhado, com foco inicial em atender às necessidades dos desenvolvedores como usuários primários (alpha testing) do Dindinho.
+## Estado do projeto
 
-## 🛠️ Stack Tecnológico (Planejado)
+Protótipo. O backend tem autenticação e o CRUD de carteiras funcionando; o frontend ainda é o template do Vite. O último commit é de jul/2025 e a evolução da ideia continua no [Organizei](https://github.com/vinimvarjao/organizei). Este repositório segue aberto como referência e base de estudo.
 
-- **Monorepo**: Yarn Workspaces
-- **Frontend**: Vite, React, TypeScript, Shadcn/UI, PWA
-- **Backend**: Node.js, Express.js, TypeScript, Prisma ORM
-- **Banco de Dados**: Turso (libSQL - SQLite distribuído na nuvem)
-- **Hospedagem (Plano MVP)**:
-  - Frontend: Vercel
-  - Backend: Vercel (Serverless Functions)
-  - Banco de Dados: Turso (Tier Gratuito)
+## O que já existe
 
-## 🗺️ Roadmap MVP
+- **Autenticação:** login e logout com sessão (`express-session`), senhas com `bcryptjs` e middleware que protege as rotas.
+- **Carteiras:** criar, listar, detalhar, atualizar e remover (`/api/wallets`).
+- **Modelo de dados completo** no Prisma: usuários, carteiras, categorias, cartões de crédito, compras parceladas, regras de transação recorrente e transações.
+- **Seed** com usuários de teste e categorias do sistema.
+- **Qualidade:** ESLint, Prettier, Husky com lint-staged e orquestração de tarefas com Turborepo.
 
-`(Atualizado em 01/Jun/2025)`
+## O que o produto pretende fazer
 
-**Status Atual**: Backend com autenticação base, seed de dados, e CRUD de Carteiras completo e funcional! APIs de Cartões de Crédito e Categorias são os próximos alvos.
+- Registrar receitas, despesas e transferências entre carteiras.
+- Controlar cartões de crédito, compras parceladas e contas recorrentes.
+- Compartilhar uma conta entre duas ou mais pessoas.
+- Mostrar um panorama do mês com filtros e gráficos.
 
-✅ Fase 0: Fundação e Configuração (Concluída)
+O planejamento por fases está em [`docs/roadmap.md`](docs/roadmap.md).
 
-- [✅] Definição do Escopo do MVP
-- [✅] Modelagem Conceitual do Banco de Dados
-- [✅] Configuração do Monorepo (Yarn Workspaces)
-- [✅] Setup Inicial do Backend (Express.js)
-- [✅] Migração Completa do Backend para TypeScript e Módulos ES
-- [✅] Configuração do ORM (Prisma)
-- [✅] Definição do Schema Completo do Banco de Dados no Prisma (User, Wallet, Category, CreditCard, InstallmentPurchase, RecurringTransactionRule, Transaction, Enums)
-- [✅] Configuração e Integração com Banco de Dados na Nuvem (Turso)
-- [✅] Criação e Aplicação de Todas as Migrações do Schema no Turso
-- [✅] Configuração de Ferramentas de Qualidade de Código na Raiz (ESLint, Prettier)
-  - [✅] Integração eslint-config-prettier
-  - [✅] Configuração parserOptions.project e tsconfigRootDir para linting de TS no monorepo.
-  - [✅] Plugin prettier-plugin-prisma.
-- [✅] Configuração de ESLint Específico por Workspace (client e server) herdando da raiz.
-- [✅] Configuração de Hooks de Pré-Commit (Husky + lint-staged).
-- [✅] Remediação de Vulnerabilidades Iniciais (Jade para Pug, atualização do Express)
+## Stack
 
-⏳ Fase 1: Backend - API Core, Autenticação e Setup de Implantação do Backend
+| Camada | Tecnologia |
+| --- | --- |
+| Monorepo | Yarn 4 workspaces + Turborepo |
+| Backend | Node.js, Express 4, TypeScript, Prisma 6 |
+| Banco | Turso (libSQL), via `@prisma/adapter-libsql` |
+| Frontend | React 19, Vite (esqueleto inicial) |
 
-- Autenticação de Usuário:
-  - [✅] Implementar hashing de senhas (bcryptjs)
-  - [✅] Criar endpoint de Login (POST /api/auth/login)
-  - [✅] Implementar gerenciamento de sessão (express-session)
-  - [✅] Middleware de proteção de rotas autenticadas (isAuthenticated)
-  - [✅] Endpoint de Logout (POST /api/auth/logout)
-  - [✅] Endpoint de Status da Autenticação (GET /api/auth/status)
-- Seed de Dados Iniciais (via Prisma Seed):
-  - [✅] Script Prisma Seed para usuários alpha e categorias de sistema.
-- APIs Base (CRUDs):
-  - API de Carteiras (Wallets):
-    - [✅] POST /api/wallets - Criar
-    - [✅] GET /api/wallets - Listar
-    - [✅] GET /api/wallets/:id - Detalhar
-    - [✅] PUT /api/wallets/:id - Atualizar
-    - [✅] DELETE /api/wallets/:id - Deletar
-  - API de Cartões de Crédito (CreditCards):
-    - \[ ] CRUD completo (Criar, Listar, Detalhar, Atualizar, Deletar). (Nosso próximo foco!)
-  - API de Categorias (Categories):
-    - \[ ] CRUD para categorias personalizadas (Criar, Listar do usuário + sistema, Atualizar, Deletar).
-  - Setup de Implantação do Backend:
-    - \[ ] Escolher e configurar plataforma de hospedagem para o Express API.
-    - \[ ] Configurar pipeline de implantação contínua para o backend.
-    - \[ ] Meta: Ter a API de autenticação e as APIs base implantadas e acessíveis online.
-- Refinamentos de Autenticação:
-  - \[ ] Implementar `req.session.regenerate()` no fluxo de login para segurança adicional contra fixação de sessão.
+## Como rodar
 
-⏩ Fase 2: Backend - API de Transações e Lógica de Negócio Principal (A Fazer)
+Requisitos: Node.js 22 e Yarn 4 (via Corepack) e uma base no [Turso](https://turso.tech).
 
-- APIs de Funcionalidades Centrais:
-  - \[ ] API de Compras Parceladas (InstallmentPurchases) - CRUD.
-  - \[ ] API de Regras de Transação Recorrente (RecurringTransactionRules) - CRUD.
-- Lógica de Negócio:
-  - \[ ] Serviço de Geração Automática de Transações Recorrentes.
-  - \[ ] API de Transações (Transactions) - CRUD completo, com filtros e lógica para diferentes tipos/status.
-  - \[ ] Lógica de Compartilhamento de Conta (MVP - acesso compartilhado para usuários alpha).
-- Melhorias de Carteira:
-  - \[ ] API para Arquivamento de Carteiras (marcar/desmarcar isArchived).
-- Meta: API completa do backend implantada e funcional, pronta para ser consumida pelo frontend.
+```bash
+corepack enable
+yarn install
+```
 
-⏩ Fase 3: Frontend (PWA React/TS + Shadcn/UI) - Estrutura, Autenticação e Implantação Inicial do Frontend (A Fazer)
+Crie `server/.env`:
 
-- \[ ] Configuração inicial do projeto Client (Vite, TS, Shadcn/UI), Manifest PWA.
-- \[ ] Setup de Implantação Contínua do Frontend (ex: Vercel).
-- \[ ] Layout Principal (Navegação, Header, Sidebar, etc.).
-- \[ ] Página e Fluxo de Login (consumindo a API do backend implantada).
-- \[ ] Gerenciamento de estado de autenticação no client.
-- \[ ] Roteamento protegido.
-- Meta: Usuários alpha conseguem fazer login em uma versão online do Dindinho (PWA e API implantadas).
+```bash
+TURSO_DB_URL=libsql://<sua-base>.turso.io
+TURSO_AUTH_TOKEN=<token>
+DATABASE_URL=file:./dev.db
+SESSION_SECRET=<texto-aleatorio>
 
-⏩ Fase 4: Frontend (PWA React/TS + Shadcn/UI) - Funcionalidades Principais (A Fazer)
+# Usuários criados pelo seed (repita para SEED_USER2_*)
+SEED_USER1_EMAIL=
+SEED_USER1_NAME=
+SEED_USER1_USERNAME=
+SEED_USER1_PASSWORD=
+```
 
-- Telas de Gerenciamento (CRUD):
-  - \[ ] Carteiras.
-  - \[ ] Cartões de Crédito.
-  - \[ ] Categorias personalizadas.
-- Registro e Gerenciamento de Transações:
-  - \[ ] Formulários para registrar Receitas, Despesas e Transferências.
-  - \[ ] Interface para registrar Compras Parceladas.
-  - \[ ] Interface para criar e gerenciar Regras de Transações Recorrentes.
-  - \[ ] Interface para visualizar e "confirmar/pagar" transações recorrentes.
-- Visualização e Análise:
-  - \[ ] Dashboard/Visão Geral.
-  - \[ ] Listagem detalhada de Transações com filtros.
-  - \[ ] Visualizações de Dados (Tabelas e Gráficos básicos).
-  - \[ ] Tratamento de Reembolsos (entrada manual de receita).
-    Melhorias de Carteira:
-  - \[ ] Interface para Arquivar/Desarquivar Carteiras e visualizar carteiras arquivadas.
-  - \[ ] Implementar avisos e confirmações robustas no frontend ao deletar carteiras com transações.
-    Meta: Todas as funcionalidades do MVP implementadas no frontend e backend, com implantações contínuas para validação.
+Aplique as migrações, rode o seed e inicie:
 
-⏩ Fase 5: Testes Alpha Integrados, Refinamento e Lançamento MVP (A Fazer)
+```bash
+yarn workspace server prisma migrate deploy
+yarn workspace server prisma:seed
+yarn dev
+```
 
-- \[ ] Testes intensivos do MVP completo pelos dois usuários alpha na versão implantada e integrada.
-- \[ ] Coleta de feedback contínuo e realização de ajustes finos.
-- \[ ] Documentação básica para os usuários alpha (se necessário).
-- \[ ] Preparação para o uso "oficial" e contínuo do MVP pelos alpha testers.
+Para testar sem o Turso, use `file:./prisma/dev.db` em `TURSO_DB_URL` e qualquer valor em `TURSO_AUTH_TOKEN`. A API sobe em `http://localhost:3000`. Rotas disponíveis: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/status` e o CRUD em `/api/wallets`.
 
-## 🌱 Futuro do Projeto (Pós-MVP)
+## Desenvolvimento
 
-- Cadastro público de usuários e sistema de convites para compartilhamento de contas.
-- Permissões granulares para contas compartilhadas.
-- Ferramentas de orçamento e definição de metas financeiras.
-- Relatórios e visualizações de dados mais avançados.
-- Melhorias na gestão de reembolsos (vinculação com despesa original, automação para parcelados).
-- Cálculo de média para valores de despesas recorrentes variáveis.
-- Notificações (contas a vencer, metas atingidas, etc.).
-- Maior customização da interface (ícones, cores para categorias/carteiras).
-- Suporte a múltiplas moedas.
-- Integração com Open Finance (sonho distante 😄).
+- Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/).
+- Branches de feature (`feat/...`, `fix/...`, `docs/...`).
+- `yarn lint` e `yarn format:check` na raiz.
 
-## 🧑‍💻 Práticas de Desenvolvimento
+## Licença
 
-- **Commits**: Padrão Conventional Commits.
-- **Branches**: Estratégia de Feature Branches (ex: `feat/minha-feature`, `fix/meu-bug`, `docs/minha-doc`).
-
----
+Ainda não definida.
